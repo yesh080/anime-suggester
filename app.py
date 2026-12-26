@@ -438,9 +438,10 @@ def _init_state() -> None:
     st.session_state.setdefault("query_input", "")
 
 
-def _set_query(title: str) -> None:
+def _set_query(title: str, sync_input: bool = True) -> None:
     st.session_state["active_query"] = title
-    st.session_state["query_input"] = title
+    if sync_input:
+        st.session_state["query_input"] = title
     history: list[str] = st.session_state["history"]
     if title in history:
         history.remove(title)
@@ -678,10 +679,10 @@ def main() -> None:
             st.caption(f"✓ Top {top_k} · Min score {min_score}+")
 
         if submitted and typed_query.strip():
-            _set_query(typed_query.strip())
+            _set_query(typed_query.strip(), sync_input=False)
             st.rerun()
         elif typed_query.strip() and typed_query.strip() != active_query:
-            _set_query(typed_query.strip())
+            _set_query(typed_query.strip(), sync_input=False)
             st.rerun()
 
     # -----------------------------------------------------------------------
