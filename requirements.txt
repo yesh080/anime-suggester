@@ -1,0 +1,22 @@
+# Core dependencies (Phases 1-5 + default rule-based explainer)
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+streamlit>=1.40.0
+pandas>=2.2.0
+pyarrow>=18.0.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+rapidfuzz>=3.10.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+sentence-transformers>=3.3.0
+faiss-cpu>=1.9.0
+httpx>=0.28.0
+
+# Optional: testing (Phase 4)
+pytest>=8.3.0
+
+# Optional: LLM explainer providers (Phase 6)
+# Uncomment the one(s) you plan to use:
+# google-genai>=1.0.0
+# openai>=1.58.0
